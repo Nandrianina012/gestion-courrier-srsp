@@ -1,11 +1,11 @@
 
-export const objetsDossier = [
+export const mouvementsDossier = [
   // ============================================================
   // VISA
   // ============================================================
 
   {
-    objet: "Renouvellement de contrat",
+    mouvement: "Renouvellement de contrat",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Ministre employeur (3)",
       "Projets de contrat (5)",
@@ -22,7 +22,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Bonification d'ancienneté pour diplôme obtenu",
+    mouvement: "Bonification d'ancienneté pour diplôme obtenu",
     pieces: [
       "Demande de l'intéressé avec avis favorable du chef hiérarchique adressé au Ministre FOP (3)",
       "Projet d'arrêté (5)",
@@ -38,7 +38,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Bonification d'ancienneté pour service militaire",
+    mouvement: "Bonification d'ancienneté pour service militaire",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique (3)",
       "Projet d'arrêté (5)",
@@ -55,7 +55,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Avenant",
+    mouvement: "Avenant",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Ministre employeur (3)",
       "Projets d'avenant (5)",
@@ -69,7 +69,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Intégration",
+    mouvement: "Intégration",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Ministre FOP (3)",
       "Projet d'arrêté (5)",
@@ -90,7 +90,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Titularisation",
+    mouvement: "Titularisation",
     pieces: [
       "Demande avec avis favorable du Chef Hiérarchique adressé au Ministre FOP (3)",
       "Projet d'arrêté (5)",
@@ -106,7 +106,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Avancement d'échelon",
+    mouvement: "Avancement d'échelon",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Préfet (3)",
       "Projet d'arrêté (5)",
@@ -119,7 +119,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Avancement de classe",
+    mouvement: "Avancement de classe",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Préfet (3)",
       "Projet de décision (5)",
@@ -135,7 +135,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Reclassement indiciaire / Majoration d'indice",
+    mouvement: "Reclassement indiciaire / Majoration d'indice",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Préfet (3)",
       "Projet d'arrêté (5)",
@@ -148,7 +148,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Majoration de salaire ELD",
+    mouvement: "Majoration de salaire ELD",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Ministre employeur (3)",
       "Projet de décision (5)",
@@ -163,7 +163,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Indemnité compensatrice de congé non pris",
+    mouvement: "Indemnité compensatrice de congé non pris",
     pieces: [
       "Demande avec avis favorable adressée au Ministre employeur - pour Préfet (3)",
       "Projet de décision (5)",
@@ -180,7 +180,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Indemnité d'installation à la retraite",
+    mouvement: "Indemnité d'installation à la retraite",
     pieces: [
       "Demande avec avis favorable adressée au Ministre employeur (3)",
       "Projet de décision (5)",
@@ -202,7 +202,7 @@ export const objetsDossier = [
   // ============================================================
 
   {
-    objet: "Nomination d'un HEE non fonctionnaire permanent",
+    mouvement: "Nomination d'un HEE non fonctionnaire permanent",
     pieces: [
       "Demande de mandatement (3)",
       "Acte formaté (4 ou 6)",
@@ -217,7 +217,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Nomination d'un fonctionnaire",
+    mouvement: "Nomination d'un fonctionnaire",
     pieces: [
       "Demande de mandatement (3)",
       "Acte formaté (4 ou 6)",
@@ -232,7 +232,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Recrutement d'un EFA",
+    mouvement: "Recrutement d'un EFA",
     pieces: [
       "Demande (3)",
       "Contrat de travail ou arrêté de nomination (3)",
@@ -245,7 +245,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Recrutement d'un ELD",
+    mouvement: "Recrutement d'un ELD",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -258,7 +258,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Nomination d'un HEE fonctionnaire permanent",
+    mouvement: "Nomination d'un HEE fonctionnaire permanent",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -273,7 +273,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Nomination d'un HEE fonctionnaire non permanent",
+    mouvement: "Nomination d'un HEE fonctionnaire non permanent",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -288,7 +288,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Nomination d'un HEE non fonctionnaire non permanent",
+    mouvement: "Nomination d'un HEE non fonctionnaire non permanent",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -303,7 +303,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Avenant",
+    mouvement: "Avenant",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -317,7 +317,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Avancement d'échelon et de classe",
+    mouvement: "Avancement d'échelon et de classe",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -330,7 +330,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Reclassement d'un fonctionnaire",
+    mouvement: "Reclassement d'un fonctionnaire",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -343,7 +343,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Avenant de reclassement",
+    mouvement: "Avenant de reclassement",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -357,7 +357,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Majoration d'indice d'un ELD",
+    mouvement: "Majoration d'indice d'un ELD",
     pieces: [
       "Demande avec avis favorable du chef hiérarchique adressé au Ministre employeur (3)",
       "Projet d'arrêté' (5)",
@@ -372,7 +372,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Affectation d'un fonctionnaire / EFA / ELD",
+    mouvement: "Affectation d'un fonctionnaire / EFA / ELD",
     pieces: [
       "Demande manuscrite (2)",
       "Arrêté ou décision d'affectation (2)",
@@ -385,7 +385,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Réintégration après suspension de solde ou de fonction",
+    mouvement: "Réintégration après suspension de solde ou de fonction",
     pieces: [
       "Demande (3)",
       "Acte formaté (2)",
@@ -403,14 +403,14 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Suspension de solde",
+    mouvement: "Suspension de solde",
     pieces: [
       "Décret, arrêté, décision ou lettre officielle du Ministère employeur (3)",
     ],
   },
 
   {
-    objet: "Abaissement d'échelon",
+    mouvement: "Abaissement d'échelon",
     pieces: [
       "Acte formaté (4)",
       "Arrêté (3)",
@@ -418,7 +418,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Décès",
+    mouvement: "Décès",
     pieces: [
       "Demande (3)",
       "Acte de décès (2)",
@@ -430,7 +430,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Retraite anticipée",
+    mouvement: "Retraite anticipée",
     pieces: [
       "Demande manuscrite avec copie de la CIN (3)",
       "Arrêté d'admission à la retraite (3)",
@@ -439,7 +439,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Retraite pour limite d'âge",
+    mouvement: "Retraite pour limite d'âge",
     pieces: [
       "Demande manuscrite avec copie de la CIN (2)",
       "Arrêté d'admission à la retraite (2)",
@@ -448,7 +448,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Retraite d'office",
+    mouvement: "Retraite d'office",
     pieces: [
       "Décret, arrêté ou décision d'admission à la retraite (3)",
       "Certificat de cessation de service (3)",
@@ -456,7 +456,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Abrogation des HEE non fonctionnaires permanents ou non permanents",
+    mouvement: "Abrogation des HEE non fonctionnaires permanents ou non permanents",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -470,7 +470,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Annulation du code rubrique",
+    mouvement: "Annulation du code rubrique",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -484,7 +484,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Abrogation HEE fonctionnaires",
+    mouvement: "Abrogation HEE fonctionnaires",
     pieces: [
       "Demande (3)",
       "Acte formaté (3)",
@@ -494,7 +494,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Indemnité d'installation - Code rubrique 640",
+    mouvement: "Indemnité d'installation - Code rubrique 640",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -514,7 +514,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Allocations familiales - Enfant légitime",
+    mouvement: "Allocations familiales - Enfant légitime",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -533,7 +533,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Allocations familiales - Enfant reconnu",
+    mouvement: "Allocations familiales - Enfant reconnu",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -552,7 +552,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Allocations familiales - Enfant adopté",
+    mouvement: "Allocations familiales - Enfant adopté",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -570,7 +570,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Diverses indemnités",
+    mouvement: "Diverses indemnités",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -584,7 +584,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Diverses retenues",
+    mouvement: "Diverses retenues",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -598,7 +598,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Rappel de solde",
+    mouvement: "Rappel de solde",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -615,7 +615,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Reversement du différentiel de trop-perçu",
+    mouvement: "Reversement du différentiel de trop-perçu",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -628,7 +628,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Reversement du trop-perçu",
+    mouvement: "Reversement du trop-perçu",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -641,7 +641,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Régularisation des indemnités moins perçues",
+    mouvement: "Régularisation des indemnités moins perçues",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -655,7 +655,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Rappel différentiel moins perçu",
+    mouvement: "Rappel différentiel moins perçu",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -669,7 +669,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Changement de mode de paiement",
+    mouvement: "Changement de mode de paiement",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -684,7 +684,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Création de code rubrique",
+    mouvement: "Création de code rubrique",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -700,7 +700,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Modification de code rubrique",
+    mouvement: "Modification de code rubrique",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -715,7 +715,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Diverses modifications ou rectifications de nom",
+    mouvement: "Diverses modifications ou rectifications de nom",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -729,7 +729,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Validation",
+    mouvement: "Validation",
     pieces: [
       "Demande (3)",
       "Acte formaté (4)",
@@ -749,7 +749,7 @@ export const objetsDossier = [
   // ============================================================
 
   {
-    objet: "Pension de retraite : concession",
+    mouvement: "Pension de retraite : concession",
     pieces: [
       "Demande + contac",
       "Fiche de renseignements (2)",
@@ -767,7 +767,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Pension de veuvage" ,
+    mouvement: "Pension de veuvage" ,
     pieces: [
       "Demande du bénéficiaire avec adresse et contact (3)",
       "CIN (3)",
@@ -782,7 +782,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Pension d'orphelin",
+    mouvement: "Pension d'orphelin",
     pieces: [
       "Demande (3)",
       "CIN (3)",
@@ -796,7 +796,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Révision de pension : Indice",
+    mouvement: "Révision de pension : Indice",
     pieces: [
       "Demande (2)",
       "Arrêté d'avancement (2)",
@@ -807,7 +807,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Révision de pension : Ordre National",
+    mouvement: "Révision de pension : Ordre National",
     pieces: [
       "Demande (3)",
       "Attestation de l'Ordre National - Obtenu avant la retraite (3)",
@@ -817,7 +817,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Révision de pension : Majoration pour enfants",
+    mouvement: "Révision de pension : Majoration pour enfants",
     pieces: [
       "Déclaration d'avoir élevé les enfants (3)",
       "Bulletin de pension (3)",
@@ -829,7 +829,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Révision de pension : Prestation familiale",
+    mouvement: "Révision de pension : Prestation familiale",
     pieces: [
       "Demande (3)",
       "Actes de naissance des enfants (3)",
@@ -841,7 +841,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Changement d'assignation",
+    mouvement: "Changement d'assignation",
     pieces: [
       "Demande (2)",
       "Imprimé de changement d'assignation délivré et visé par le comptable payeur (4)",
@@ -851,7 +851,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Changement de mode de paiement",
+    mouvement: "Changement de mode de paiement",
     pieces: [
       "Demande (3)",
       "Imprimé de changement d'assignation délivré et visé par le comptable payeur (4)",
@@ -863,7 +863,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Régularisation : Remandatement",
+    mouvement: "Régularisation : Remandatement",
     pieces: [
       "Demande (3)",
       "Titres de paiement de pension non perçus -Original (4)", 
@@ -873,7 +873,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Régularisation : Pension temporaire d'orphelinat",
+    mouvement: "Régularisation : Pension temporaire d'orphelinat",
     pieces: [
       "Demande (3)",
       "Certificat de vie des enfants ayants droit (3)",
@@ -885,7 +885,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Rente d'invalidité",
+    mouvement: "Rente d'invalidité",
     pieces: [
       "Demande (3)",
       "Procès-verbal octroyant la rente (3)",
@@ -895,7 +895,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Secours aux décès",
+    mouvement: "Secours aux décès",
     pieces: [
       "Demande du bénéficiaire (3)",
       "CIN certifiée (3)",
@@ -907,7 +907,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Dernier arrérage",
+    mouvement: "Dernier arrérage",
     pieces: [
       "Demande des héritiers (3)",
       "Acte de décès (3)",
@@ -918,7 +918,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Levée de prescription",
+    mouvement: "Levée de prescription",
     pieces: [
       "Demande manuscrite adressée au Ministre avec adresse (3)",
       "Original de la lettre de rejet SRSP / SLP (3)",
@@ -931,7 +931,7 @@ export const objetsDossier = [
   // ============================================================
 
   {
-    objet: "Secours au décès : veuf / veuve",
+    mouvement: "Secours au décès : veuf / veuve",
     pieces: [
       "Demande du bénéficiaire (3)",
       "Acte de décès (3)",
@@ -948,7 +948,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Secours au décès : Tuteur ou tutrice",
+    mouvement: "Secours au décès : Tuteur ou tutrice",
     pieces: [
       "Demande du tuteur (3)",
       "Acte de décès (3)",
@@ -964,7 +964,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Validation des services précaires (ECD)",
+    mouvement: "Validation des services précaires (ECD)",
     pieces: [
       "Demande de l'intéressé",
       "Arrêté d'intégration ou de nomination - photocopie certifiée (3)",
@@ -980,7 +980,7 @@ export const objetsDossier = [
   },
 
   {
-    objet: "Validation des services précaires (EFA)",
+    mouvement: "Validation des services précaires (EFA)",
     pieces: [
       "Demande de l'intéressé",
       "Arrêté d'intégration ou de nomination - photocopie certifiée (3)",

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Dossier } from "./page";
-import { objetsDossier } from "@/data/objetsDossier";
+import { mouvementsDossier } from "@/data/mouvementsDossier";
 
 type Props = {
   dossier: Dossier | null;
@@ -51,11 +51,11 @@ export default function TransfertModal({
 }: Props) {
   if (!dossier) return null;
 
-  const objetDossier = objetsDossier.find(
-    (element) => element.objet === dossier.objet,
+  const mouvementDossier = mouvementsDossier.find(
+    (element) => element.mouvement === dossier.mouvement,
   );
 
-  const pieces = objetDossier?.pieces ?? [];
+  const pieces = mouvementDossier?.pieces ?? [];
 
   const destinationLabel =
     destinations.find((item) => item.value === destination)?.label ??
@@ -83,7 +83,7 @@ export default function TransfertModal({
             </h2>
 
             <p className="mt-1 break-words text-sm text-slate-500">
-              {dossier.referenceDossier} — {dossier.objet}
+              {dossier.referenceDossier} — {dossier.mouvement}
             </p>
           </div>
 
@@ -188,7 +188,7 @@ export default function TransfertModal({
                   ) : (
                     <p className="rounded-lg bg-white p-3 text-sm text-amber-700">
                       Aucune liste de pièces n'est définie pour cet
-                      objet.
+                      mouvement.
                     </p>
                   )}
 

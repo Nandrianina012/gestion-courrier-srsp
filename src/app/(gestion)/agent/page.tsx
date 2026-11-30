@@ -295,15 +295,15 @@ export default function AgentsPage() {
         <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600">
           {typeImport === "en_poste" ? (
             <p>
-              Colonnes obligatoires : IM, Nom (ou NomComplet), CIN. Les autres
-              colonnes sont facultatives, notamment Prenoms, Corps, Section,
-              FIV, et même le numéro de pension si l’agent est en poste.
+              Colonnes obligatoires : IM, Nom (ou NomComplet). Le CIN et les
+              autres colonnes sont facultatifs, notamment Prenoms, Corps,
+              Section, FIV, et le numéro de pension si l’agent est en poste. Le numéro de pension est requis pour les agents retraités.
             </p>
           ) : (
             <p>
-              Colonnes obligatoires : NumeroPension, Nom (ou NomComplet), CIN.
-              Les autres colonnes sont facultatives, notamment Prenoms, Corps,
-              Section et FIV. L’IM n’est pas requis pour les retraités.
+              Colonnes obligatoires : NumeroPension, Nom (ou NomComplet). Le
+              CIN et les autres colonnes sont facultatifs, notamment Prenoms,
+              Corps, Section et FIV. L’IM n’est pas requis pour les retraités.
             </p>
           )}
         </div>

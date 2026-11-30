@@ -253,9 +253,9 @@ export default function DossiersSecSRSP({
                     <dd className="mt-0.5 text-slate-700">{dateTransmission}</dd>
                   </div>
                   <div className="col-span-2">
-                    <dt className="text-xs text-slate-500">Objet</dt>
+                    <dt className="text-xs text-slate-500">Mouvement</dt>
                     <dd className="mt-0.5 break-words text-slate-800">
-                      {dossier.objet}
+                      {dossier.mouvement}
                     </dd>
                   </div>
                   <div className="col-span-2">
@@ -315,7 +315,7 @@ export default function DossiersSecSRSP({
               <th className="px-4 py-3 font-semibold">Enregistré le</th>
               <th className="px-4 py-3 font-semibold">Référence</th>
               <th className="px-4 py-3 font-semibold">Agents</th>
-              <th className="px-4 py-3 font-semibold">Objet</th>
+              <th className="px-4 py-3 font-semibold">Mouvement</th>
               <th className="px-4 py-3 font-semibold">Statut</th>
               <th className="px-4 py-3 font-semibold">Transmis le</th>
               <th className="px-4 py-3 font-semibold">Actions</th>
@@ -393,7 +393,7 @@ export default function DossiersSecSRSP({
                     </td>
 
                     <td className="px-4 py-3 text-slate-700">
-                      {dossier.objet}
+                      {dossier.mouvement}
                     </td>
 
                     <td className="px-4 py-3">

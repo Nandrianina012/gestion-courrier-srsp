@@ -43,8 +43,8 @@ CHAMPS_RECONNUS = [
 ]
 
 CHAMPS_REQUIS_PAR_TYPE = {
-    "en_poste": ["IM", "Nom", "CIN"],
-    "retraite": ["NumeroPension", "Nom", "CIN"],
+    "en_poste": ["IM", "Nom"],
+    "retraite": ["NumeroPension", "Nom"],
 }
 
 LONGUEURS_MAX = {
@@ -170,8 +170,7 @@ def lire_agents_excel(
 
         agents: list[dict[str, str | None]] = []
         erreurs: list[str] = []
-        lignes_im: dict[str, int] = {}
-        lignes_pension: dict[str, int] = {}
+        lignes_pension: dict[str, tuple[int, str | None]] = {}
 
         for numero_ligne, ligne in enumerate(feuille.iter_rows(min_row=2), start=2):
             if numero_ligne > NOMBRE_MAX_LIGNES + 1:
@@ -234,30 +233,43 @@ def lire_agents_excel(
                     "Le nom est obligatoire. Si le nom et le prénom sont dans une seule colonne, utilisez une colonne 'NomComplet' ou 'Nom complet'."
                 )
 
-            if not donnees.get("CIN"):
-                erreurs_ligne.append("Le CIN est obligatoire.")
-
-            if type_agent == "en_poste" and donnees.get("IM"):
-                im_valeur = donnees["IM"]
-                if im_valeur in lignes_im:
-                    erreurs_ligne.append(f"L'IM {im_valeur} est en doublon à la ligne {lignes_im[im_valeur]}.")
-                else:
-                    lignes_im[im_valeur] = numero_ligne
-
             if donnees.get("NumeroPension"):
                 pension_valeur = donnees["NumeroPension"]
                 if pension_valeur in lignes_pension:
-                    erreurs_ligne.append(
-                        f"Le numéro de pension {pension_valeur} est en doublon à la ligne {lignes_pension[pension_valeur]}."
-                    )
+                    premiere_ligne, premier_im = lignes_pension[pension_valeur]
+                    if type_agent != "en_poste" or donnees.get("IM") != premier_im:
+                        erreurs_ligne.append(
+                            f"Le numéro de pension {pension_valeur} est en doublon à la ligne {premiere_ligne}."
+                        )
                 else:
-                    lignes_pension[pension_valeur] = numero_ligne
+                    lignes_pension[pension_valeur] = (
+                        numero_ligne,
+                        donnees.get("IM"),
+                    )
 
             if erreurs_ligne:
                 erreurs.extend(f"Ligne {numero_ligne} : {erreur}" for erreur in erreurs_ligne)
             else:
                 donnees["typeAgent"] = type_agent
                 agents.append(donnees)
+
+        if type_agent == "en_poste":
+            agents_par_im: dict[str, dict[str, str | None]] = {}
+            for agent in agents:
+                im = agent.get("IM")
+                if not im:
+                    continue
+
+                agent_existant = agents_par_im.get(im)
+                if agent_existant is None:
+                    agents_par_im[im] = agent
+                    continue
+
+                for nom_champ, valeur in agent.items():
+                    if valeur is not None:
+                        agent_existant[nom_champ] = valeur
+
+            agents = list(agents_par_im.values())
 
         return agents, erreurs
     finally:

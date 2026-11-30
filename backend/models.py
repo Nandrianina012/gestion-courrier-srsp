@@ -186,7 +186,7 @@ class Dossier(Base):
         server_default=func.now(),
     )
 
-    objet = Column(
+    mouvement = Column(
         String(255),
         nullable=False,
     )

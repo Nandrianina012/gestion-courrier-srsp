@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, Depends, HTTPException, status, Body, Header
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session, joinedload
@@ -197,7 +196,7 @@ def formater_dossier_individuel(db: Session, dossier: Dossier):
         "idDossier": dossier.idDossier,
         "numeroBE": dossier.numeroBE,
         "referenceDossier": dossier.referenceDossier,
-        "objet": dossier.objet,
+        "mouvement": dossier.mouvement,
         "agents": agents,
         "dateReception": (
             dossier.dateReception.isoformat()
@@ -677,7 +676,7 @@ def obtenir_dossiers(
                 "idDossier": dossier.idDossier,
                 "numeroBE": numero_be,
                 "referenceDossier": dossier.referenceDossier,
-                "objet": dossier.objet,
+                "mouvement": dossier.mouvement,
                 "nomResponsable": (
                     dossier.be.nomResponsable
                     if dossier.be
@@ -912,7 +911,7 @@ def rechercher_historique(
                 "idDossier": dossier.idDossier,
                 "numeroBE": dossier.numeroBE,
                 "referenceDossier": dossier.referenceDossier,
-                "objet": dossier.objet,
+                "mouvement": dossier.mouvement,
                 "dateReception": date_iso(dossier.dateReception),
                 "statut": dossier.statut,
                 "localisationActuelle": dossier.localisationActuelle,
@@ -1054,7 +1053,7 @@ def creer_dossier(
             else None
         )
         reference = donnees.referenceDossier.strip()
-        objet = donnees.objet.strip()
+        mouvement = donnees.mouvement.strip()
 
         if not nom_responsable or not telephone_responsable:
             raise HTTPException(
@@ -1064,10 +1063,10 @@ def creer_dossier(
                 ),
             )
 
-        if not reference or not objet:
+        if not reference or not mouvement:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="La référence et l'objet sont obligatoires.",
+                detail="La référence et le mouvement sont obligatoires.",
             )
 
         if not donnees.agents:
@@ -1164,7 +1163,7 @@ def creer_dossier(
             dossier = Dossier(
                 numeroBE=numero_be,
                 referenceDossier=reference,
-                objet=objet,
+                mouvement=mouvement,
                 statut="En attente",
                 localisationActuelle="SecDRBF",
             )
@@ -2439,5 +2438,4 @@ async def confirmer_import_agents(
         "creations": creations,
         "mises_a_jour": mises_a_jour,
         "total": creations + mises_a_jour,
-    }    
-    
+    }

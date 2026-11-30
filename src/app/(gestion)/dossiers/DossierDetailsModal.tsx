@@ -91,8 +91,8 @@ export default function DossierDetailsModal({
 
         <div className="grid grid-cols-1 gap-5 px-4 py-5 sm:grid-cols-2 sm:px-6">
           <div>
-            <p className="text-xs text-slate-500">Objet du BE</p>
-            <p className="mt-1 text-sm text-slate-900">{dossier.objet}</p>
+            <p className="text-xs text-slate-500">Mouvement du BE</p>
+            <p className="mt-1 text-sm text-slate-900">{dossier.mouvement}</p>
           </div>
 
           <div>

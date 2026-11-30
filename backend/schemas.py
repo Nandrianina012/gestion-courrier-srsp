@@ -60,7 +60,7 @@ class DossierCreationRequest(BaseModel):
         max_length=150,
     )
 
-    objet: str = Field(
+    mouvement: str = Field(
         min_length=1,
         max_length=255,
     )

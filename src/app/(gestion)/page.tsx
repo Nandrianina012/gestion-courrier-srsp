@@ -25,7 +25,7 @@ type DossierIndividuel = {
   numeroBE?: number;
   numeroDossier?: number;
   referenceDossier: string;
-  objet: string;
+  mouvement: string;
   idAgent?: number | null;
   IM?: string | null;
   nomCompletAgent?: string | null;
@@ -56,7 +56,7 @@ type GroupeBE = {
   idDossier: number;
   numeroBE: number;
   referenceDossier: string;
-  objet: string;
+  mouvement: string;
   nomResponsable?: string | null;
   telephoneResponsable?: string | null;
   emailResponsable?: string | null;
@@ -187,7 +187,7 @@ function obtenirDossiersIndividuels(
           idDossier: dossierBE.idDossier,
           numeroBE: element.numeroBE,
           referenceDossier: element.referenceDossier,
-          objet: element.objet,
+          mouvement: element.mouvement,
           idAgent: dossierBE.idAgent,
           IM: agent?.IM ?? null,
           nomCompletAgent: agent?.nomComplet ?? null,
@@ -979,7 +979,7 @@ export default function DashboardPage() {
                       IM : {obtenirIMAgents(element.agents)}
                     </p>
                     <p className="mt-2 break-words text-sm text-slate-600">
-                      {element.objet}
+                      {element.mouvement}
                     </p>
                   </article>
                 );
@@ -1013,7 +1013,7 @@ export default function DashboardPage() {
                     IM : {dossier.IM ?? obtenirIMAgents(dossier.agents ?? [])}
                   </p>
                   <p className="mt-2 break-words text-sm text-slate-600">
-                    {dossier.objet}
+                    {dossier.mouvement}
                   </p>
                   {estDivision(role) && (
                     <p className="mt-2 text-xs text-slate-500">
@@ -1033,7 +1033,7 @@ export default function DashboardPage() {
                 <th className="px-5 py-4 font-medium">N°</th>
                 <th className="px-5 py-4 font-medium">Référence</th>
                 <th className="px-5 py-4 font-medium">Agent / IM</th>
-                <th className="px-5 py-4 font-medium">Objet</th>
+                <th className="px-5 py-4 font-medium">Mouvement</th>
                 {estDivision(role) && (
                   <th className="px-5 py-4 font-medium">
                     Localisation actuelle
@@ -1082,7 +1082,7 @@ export default function DashboardPage() {
                         </td>
 
                         <td className="px-5 py-4 text-slate-600">
-                          {element.objet}
+                          {element.mouvement}
                         </td>
 
                         <td className="px-5 py-4">
@@ -1144,7 +1144,7 @@ export default function DashboardPage() {
                       </td>
 
                       <td className="px-5 py-4 text-slate-600">
-                        {dossier.objet}
+                        {dossier.mouvement}
                       </td>
 
                       {estDivision(role) && (

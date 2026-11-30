@@ -33,7 +33,7 @@ type DossierHistorique = {
   idDossier: number;
   numeroBE: number;
   referenceDossier: string;
-  objet: string;
+  mouvement: string;
   dateReception: string | null;
   statut: string;
   localisationActuelle: string;
@@ -321,7 +321,7 @@ export default function HistoriquePage() {
                   <h3 className="mt-2 break-words text-lg font-semibold text-slate-900">
                     {dossier.referenceDossier}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-600">{dossier.objet}</p>
+                  <p className="mt-1 text-sm text-slate-600">{dossier.mouvement}</p>
                 </div>
 
                 <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">

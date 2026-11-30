@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { objetsDossier } from "@/data/objetsDossier";
+import { mouvementsDossier } from "@/data/mouvementsDossier";
 import { API } from "@/lib/api";
 
 import DossiersSecDRBF from "./DossiersSecDRBF";
@@ -44,7 +44,7 @@ export type Dossier = {
     statutDossier: string;
   }[];
   referenceDossier: string;
-  objet: string;
+  mouvement: string;
   agents: AgentDossier[];
   dateReception: string | null;
   statutDossier: string;
@@ -77,7 +77,7 @@ type AgentFormulaire = {
   rechercheEnCours: boolean;
 };
 
-const objetsDisponibles = objetsDossier.map((element) => element.objet);
+const mouvementsDisponibles = mouvementsDossier.map((element) => element.mouvement);
 
 const CLASSE_INPUT =
   "w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#B38528] focus:ring-1 focus:ring-[#B38528]";
@@ -94,6 +94,14 @@ function nouvelAgentFormulaire(cle: number): AgentFormulaire {
 }
 
 export default function DossiersPage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-sm text-slate-500">Chargement…</div>}>
+      <DossiersContenu />
+    </Suspense>
+  );
+}
+
+function DossiersContenu() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const dossierIdNotification = searchParams.get("dossierId");
@@ -110,14 +118,14 @@ export default function DossiersPage() {
   // Création d'un BE.
   const [afficherFormulaire, setAfficherFormulaire] = useState(false);
   const [referenceDossier, setReferenceDossier] = useState("");
-  const [objet, setObjet] = useState("");
+  const [mouvement, setMouvement] = useState("");
   const [agentsFormulaire, setAgentsFormulaire] = useState<AgentFormulaire[]>([
     nouvelAgentFormulaire(1),
   ]);
   const [nomResponsable, setNomResponsable] = useState("");
   const [telephoneResponsable, setTelephoneResponsable] = useState("");
   const [emailResponsable, setEmailResponsable] = useState("");
-  const [objetSuggestionsVisibles, setObjetSuggestionsVisibles] =
+  const [mouvementSuggestionsVisibles, setMouvementSuggestionsVisibles] =
     useState(false);
   const [prochaineCleAgent, setProchaineCleAgent] = useState(2);
   const [erreurFormulaire, setErreurFormulaire] = useState("");
@@ -126,7 +134,7 @@ export default function DossiersPage() {
   const [chargementNumeroBE, setChargementNumeroBE] = useState(false);
 
   const [referenceTouchee, setReferenceTouchee] = useState(false);
-  const [objetTouche, setObjetTouche] = useState(false);
+  const [mouvementTouche, setMouvementTouche] = useState(false);
   const [imsTouches, setImsTouches] = useState<number[]>([]);
 
   const timersRecherche = useRef<Record<number, ReturnType<typeof setTimeout>>>(
@@ -518,13 +526,13 @@ export default function DossiersPage() {
     timersRecherche.current = {};
 
     setReferenceDossier("");
-    setObjet("");
+    setMouvement("");
     setNomResponsable("");
     setTelephoneResponsable("");
     setEmailResponsable("");
 
     setReferenceTouchee(false);
-    setObjetTouche(false);
+    setMouvementTouche(false);
     setImsTouches([]);
 
     setAgentsFormulaire([nouvelAgentFormulaire(prochaineCleAgent)]);
@@ -537,7 +545,7 @@ export default function DossiersPage() {
     setErreurFormulaire("");
 
     setReferenceTouchee(true);
-    setObjetTouche(true);
+    setMouvementTouche(true);
     setImsTouches(agentsFormulaire.map((agent) => agent.cle));
 
     if (!nomResponsable.trim()) {
@@ -562,8 +570,8 @@ export default function DossiersPage() {
       return;
     }
 
-    if (!objet.trim()) {
-      setErreurFormulaire("L'objet du BE est obligatoire.");
+    if (!mouvement.trim()) {
+      setErreurFormulaire("Le mouvement du BE est obligatoire.");
       return;
     }
 
@@ -625,7 +633,7 @@ export default function DossiersPage() {
           telephoneResponsable: telephoneResponsable.trim(),
           emailResponsable: emailResponsable.trim() || null,
           referenceDossier: referenceDossier.trim(),
-          objet: objet.trim(),
+          mouvement: mouvement.trim(),
           agents: agentsFormulaire.map((agent) => ({
             IM: agent.IM.trim(),
             nomCompletAgent: agent.agentTrouve
@@ -694,8 +702,8 @@ export default function DossiersPage() {
     }
   }
 
-  const objetsFiltres = objetsDisponibles.filter((objetDisponible) =>
-    objetDisponible.toLowerCase().includes(objet.toLowerCase().trim()),
+  const mouvementsFiltres = mouvementsDisponibles.filter((mouvementDisponible) =>
+    mouvementDisponible.toLowerCase().includes(mouvement.toLowerCase().trim()),
   );
 
   const dossiersFiltres = dossiers.filter((dossier) => {
@@ -720,7 +728,7 @@ export default function DossiersPage() {
 
     return (
       dossier.referenceDossier.toLowerCase().includes(terme) ||
-      dossier.objet.toLowerCase().includes(terme) ||
+      dossier.mouvement.toLowerCase().includes(terme) ||
       agentsTexte.includes(terme) ||
       (dossier.destination ?? "").toLowerCase().includes(terme) ||
       (dossier.origine ?? "").toLowerCase().includes(terme) ||
@@ -1531,77 +1539,69 @@ export default function DossiersPage() {
 
               <div className="relative">
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Objet
+                  Mouvement
                 </label>
 
                 <input
                   type="text"
                   required
-                  value={objet}
-                  onFocus={() => setObjetSuggestionsVisibles(true)}
+                  value={mouvement}
+                  onFocus={() => setMouvementSuggestionsVisibles(true)}
                   onBlur={() => {
-                    setObjetTouche(true);
+                    setMouvementTouche(true);
 
                     window.setTimeout(() => {
-                      setObjetSuggestionsVisibles(false);
+                      setMouvementSuggestionsVisibles(false);
                     }, 150);
                   }}
                   onChange={(e) => {
-                    setObjet(e.target.value);
-                    setObjetSuggestionsVisibles(true);
+                    setMouvement(e.target.value);
+                    setMouvementSuggestionsVisibles(true);
                     setErreurFormulaire("");
                   }}
                   placeholder="Ex. Demande d'avancement"
                   className={`${CLASSE_INPUT} ${
-                    objetTouche && !objet.trim()
+                    mouvementTouche && !mouvement.trim()
                       ? "border-red-400 focus:border-red-500 focus:ring-red-500"
                       : ""
                   }`}
                 />
 
-                {objetSuggestionsVisibles && objetsFiltres.length > 0 && (
+                {mouvementSuggestionsVisibles && mouvementsFiltres.length > 0 && (
                   <div className="absolute left-0 right-0 top-full z-40 mt-1 max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg">
-                    {objetsFiltres.map((objetDisponible, index) => (
+                    {mouvementsFiltres.map((mouvementDisponible, index) => (
                       <button
-                        key={`${objetDisponible}-${index}`}
+                        key={`${mouvementDisponible}-${index}`}
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => {
-                          setObjet(objetDisponible);
-                          setObjetSuggestionsVisibles(false);
+                          setMouvement(mouvementDisponible);
+                          setMouvementSuggestionsVisibles(false);
                           setErreurFormulaire("");
                         }}
                         className="block w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-amber-50 hover:text-[#8C6A1E]"
                       >
-                        {objetDisponible}
+                        {mouvementDisponible}
                       </button>
                     ))}
                   </div>
                 )}
 
-                {objetTouche && !objet.trim() && (
+                {mouvementTouche && !mouvement.trim() && (
                   <p className="mt-1 text-xs text-red-600">
-                    L'objet du BE est obligatoire.
+                    Le mouvement du BE est obligatoire.
                   </p>
                 )}
               </div>
 
               <div className="md:col-span-2">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="mb-3">
                   <h3 className="text-sm font-semibold text-slate-900">
                     Agents concernés ({agentsFormulaire.length})
                   </h3>
-
-                  <button
-                    type="button"
-                    onClick={ajouterAgent}
-                    className="rounded-lg border border-[#B38528] px-3 py-2 text-sm font-medium text-[#705212] hover:bg-amber-50"
-                  >
-                    + Ajouter un autre agent
-                  </button>
                 </div>
 
-                <div className="space-y-4">
+                <div className="max-h-[42dvh] space-y-4 overflow-y-auto overscroll-contain pr-1 lg:max-h-[26rem]">
                   {agentsFormulaire.map((agent, index) => {
                     const imEnDouble =
                       agent.IM.trim() !== "" &&
@@ -1752,6 +1752,16 @@ export default function DossiersPage() {
                     );
                   })}
                 </div>
+
+                <div className="mt-2 border-t border-slate-200 py-3">
+                  <button
+                    type="button"
+                    onClick={ajouterAgent}
+                    className="rounded-lg border border-[#B38528] px-3 py-2 text-sm font-medium text-[#705212] hover:bg-amber-50"
+                  >
+                    + Ajouter un autre agent
+                  </button>
+                </div>
               </div>
 
               <div>
@@ -1850,7 +1860,7 @@ export default function DossiersPage() {
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
-              Rechercher par numéro, référence, agent, IM, objet, destination,
+              Rechercher par numéro, référence, agent, IM, mouvement, destination,
               statut ou observation.
             </p>
           </div>

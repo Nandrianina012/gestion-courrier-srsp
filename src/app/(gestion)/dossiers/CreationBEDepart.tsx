@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dossier } from "./page";
-import { objetsDossier } from "@/data/objetsDossier";
+import { mouvementsDossier } from "@/data/mouvementsDossier";
 import { API } from "@/lib/api";
 import type { jsPDF } from "jspdf";
 
@@ -38,13 +38,37 @@ type Chapitre = {
 
 const CLASSE_INPUT =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#B38528] focus:ring-1 focus:ring-[#B38528]";
-const objetsDisponibles = [
-  ...new Set(objetsDossier.map((element) => element.objet)),
+const mouvementsDisponibles = [
+  ...new Set(mouvementsDossier.map((element) => element.mouvement)),
 ];
+function nouvelleCle(): string {
+  const generateurUUID = globalThis.crypto?.randomUUID;
+  if (typeof generateurUUID === "function") {
+    return generateurUUID.call(globalThis.crypto);
+  }
+
+  const octets = new Uint8Array(16);
+  if (globalThis.crypto?.getRandomValues) {
+    globalThis.crypto.getRandomValues(octets);
+  } else {
+    for (let index = 0; index < octets.length; index += 1) {
+      octets[index] = Math.floor(Math.random() * 256);
+    }
+  }
+
+  octets[6] = (octets[6] & 0x0f) | 0x40;
+  octets[8] = (octets[8] & 0x3f) | 0x80;
+
+  const hex = Array.from(octets, (octet) =>
+    octet.toString(16).padStart(2, "0"),
+  ).join("");
+
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
 function nouvelleLigneAgent(): LigneAgent {
   return {
-    cle: crypto.randomUUID(),
+    cle: nouvelleCle(),
     idAgent: "",
     nombreActes: "01",
     mvt: "",
@@ -53,35 +77,35 @@ function nouvelleLigneAgent(): LigneAgent {
 
 function nouveauPaquet(): Paquet {
   return {
-    cle: crypto.randomUUID(),
+    cle: nouvelleCle(),
     agents: [nouvelleLigneAgent()],
   };
 }
 
 function nouveauChapitre(): Chapitre {
   return {
-    cle: crypto.randomUUID(),
+    cle: nouvelleCle(),
     code: "",
     paquets: [nouveauPaquet()],
   };
 }
 
-function observationParDefaut(objet: string) {
-  const objetNormalise = objet.toLocaleLowerCase();
+function observationParDefaut(mouvement: string) {
+  const mouvementNormalise = mouvement.toLocaleLowerCase();
 
-  if (objetNormalise.includes("mandatement")) {
+  if (mouvementNormalise.includes("mandatement")) {
     return "POUR MANDATEMENT";
   }
 
-  if (objetNormalise.includes("retraite")) {
+  if (mouvementNormalise.includes("retraite")) {
     return "POUR ADMISSION A LA RETRAITE";
   }
 
-  if (objetNormalise.includes("avancement")) {
+  if (mouvementNormalise.includes("avancement")) {
     return "POUR AVANCEMENT";
   }
 
-  return objet ? `POUR ${objet.toLocaleUpperCase()}` : "POUR TRAITEMENT";
+  return mouvement ? `POUR ${mouvement.toLocaleUpperCase()}` : "POUR TRAITEMENT";
 }
 
 function dateDuJour() {
@@ -157,7 +181,7 @@ export default function CreationBEDepart({
   );
   const [expediteur, setExpediteur] = useState(nomExpediteur(roleDivision));
   const [dateEnvoi, setDateEnvoi] = useState(dateDuJour());
-  const [objet, setObjet] = useState("");
+  const [mouvement, setMouvement] = useState("");
   const [modeSaisie, setModeSaisie] = useState<"chapitres" | "agents">(
     "chapitres",
   );
@@ -172,7 +196,7 @@ export default function CreationBEDepart({
     }[]
   >([
     {
-      cle: crypto.randomUUID(),
+      cle: nouvelleCle(),
       idAgent: "",
       nomManuel: "",
       nombreActes: "01",
@@ -199,7 +223,7 @@ export default function CreationBEDepart({
       };
     }
 
-    cleReservationRef.current ??= crypto.randomUUID();
+    cleReservationRef.current ??= nouvelleCle();
 
     async function reserverNumeroBE() {
       try {
@@ -242,16 +266,16 @@ export default function CreationBEDepart({
   }, []);
 
   const agentsDisponibles = useMemo(() => {
-    const objetRecherche = objet.trim().toLocaleLowerCase();
+    const mouvementRecherche = mouvement.trim().toLocaleLowerCase();
 
-    if (!objetRecherche) return [];
+    if (!mouvementRecherche) return [];
 
     const agents = new Map<number, AgentBE>();
 
     for (const dossier of dossiers) {
       if (
         dossier.statutDossier !== "Visé" ||
-        dossier.objet.trim().toLocaleLowerCase() !== objetRecherche
+        dossier.mouvement.trim().toLocaleLowerCase() !== mouvementRecherche
       ) {
         continue;
       }
@@ -270,7 +294,7 @@ export default function CreationBEDepart({
     return [...agents.values()].sort((a, b) =>
       a.nomComplet.localeCompare(b.nomComplet, "fr"),
     );
-  }, [dossiers, objet]);
+  }, [dossiers, mouvement]);
 
   const totalActes =
     modeSaisie === "chapitres"
@@ -360,7 +384,7 @@ export default function CreationBEDepart({
               );
 
               if (indexChapitre === 0 && indexPaquet === 0 && indexAgent === 0) {
-                lignes.push([`Dossier ${objet.toLocaleLowerCase()} aux noms de :`, "", "", ""]);
+                lignes.push([`Dossier ${mouvement.toLocaleLowerCase()} aux noms de :`, "", "", ""]);
               }
 
               if (indexAgent === 0) {
@@ -402,7 +426,7 @@ export default function CreationBEDepart({
           }
 
           if (idx === 0) {
-            lignes.push([`Dossier ${objet.toLocaleLowerCase()} aux noms de :`, "", "", ""]);
+            lignes.push([`Dossier ${mouvement.toLocaleLowerCase()} aux noms de :`, "", "", ""]);
           }
 
           lignes.push([
@@ -684,19 +708,19 @@ export default function CreationBEDepart({
               largeurMax,
             );
 
-            const texteBrut = (observation || `POUR ${objet || "TRAITEMENT"}`)
+            const texteBrut = (observation || `POUR ${mouvement || "TRAITEMENT"}`)
               .trim()
               .toLocaleUpperCase();
             const mentionPour = texteBrut.startsWith("POUR ")
               ? texteBrut
               : `POUR ${texteBrut}`;
-            const texteObjet = `« ${mentionPour} »`;
+            const texteMouvement = `« ${mentionPour} »`;
 
             pdf.setFont("helvetica", "bold");
-            const lignesObjet = pdf.splitTextToSize(texteObjet, largeurMax);
+            const lignesMouvement = pdf.splitTextToSize(texteMouvement, largeurMax);
 
             const hauteurBloc =
-              (lignesIntro.length + lignesObjet.length) * hauteurInterligne +
+              (lignesIntro.length + lignesMouvement.length) * hauteurInterligne +
               espaceEntreTextes;
             const debutY = Math.max(
               limites.haut + 5,
@@ -711,7 +735,7 @@ export default function CreationBEDepart({
 
             pdf.setFont("helvetica", "bold");
             pdf.text(
-              lignesObjet,
+              lignesMouvement,
               centreX,
               debutY +
                 lignesIntro.length * hauteurInterligne +
@@ -896,7 +920,7 @@ export default function CreationBEDepart({
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Les suggestions d’agents viennent des dossiers visés ayant le
-                même objet.
+                même mouvement.
               </p>
             </div>
 
@@ -989,22 +1013,22 @@ export default function CreationBEDepart({
 
             <div className="md:col-span-2">
               <label className="mb-1 block text-sm font-medium text-slate-700">
-                Objet
+                Mouvement
               </label>
               <input
-                list="objets-be-depart"
-                value={objet}
+                list="mouvements-be-depart"
+                value={mouvement}
                 onChange={(e) => {
-                  const nouvelObjet = e.target.value;
-                  setObjet(nouvelObjet);
-                  setObservation(observationParDefaut(nouvelObjet));
+                  const nouveauMouvement = e.target.value;
+                  setMouvement(nouveauMouvement);
+                  setObservation(observationParDefaut(nouveauMouvement));
                 }}
-                placeholder="Choisir ou saisir un objet"
+                placeholder="Choisir ou saisir un mouvement"
                 className={CLASSE_INPUT}
               />
-              <datalist id="objets-be-depart">
-                {objetsDisponibles.map((objetDisponible) => (
-                  <option key={objetDisponible} value={objetDisponible} />
+              <datalist id="mouvements-be-depart">
+                {mouvementsDisponibles.map((mouvementDisponible) => (
+                  <option key={mouvementDisponible} value={mouvementDisponible} />
                 ))}
               </datalist>
             </div>
@@ -1127,15 +1151,15 @@ export default function CreationBEDepart({
                                         }),
                                       );
                                     }}
-                                    disabled={!objet}
+                                    disabled={!mouvement}
                                     className={CLASSE_INPUT}
                                   >
                                     <option value="">
-                                      {objet
+                                      {mouvement
                                         ? agentsDisponibles.length > 0
                                           ? "Sélectionner un agent"
-                                          : "Aucun agent visé pour cet objet"
-                                        : "Choisir d’abord l’objet"}
+                                          : "Aucun agent visé pour cet mouvement"
+                                        : "Choisir d’abord l’mouvement"}
                                     </option>
                                     {agentsDisponibles.map((agent) => (
                                       <option
@@ -1276,15 +1300,15 @@ export default function CreationBEDepart({
                                 ),
                               );
                             }}
-                            disabled={!objet}
+                            disabled={!mouvement}
                             className={CLASSE_INPUT}
                           >
                             <option value="">
-                              {objet
+                              {mouvement
                                 ? agentsDisponibles.length > 0
                                   ? "Sélectionner un agent"
-                                  : "Aucun agent visé pour cet objet"
-                                : "Choisir d’abord l’objet"}
+                                  : "Aucun agent visé pour cet mouvement"
+                                : "Choisir d’abord l’mouvement"}
                             </option>
                             {agentsDisponibles.map((a) => (
                               <option key={a.idAgent} value={String(a.idAgent)}>
@@ -1379,7 +1403,7 @@ export default function CreationBEDepart({
                       setAgentsSimples((list) => [
                         ...list,
                         {
-                          cle: crypto.randomUUID(),
+                          cle: nouvelleCle(),
                           idAgent: "",
                           nomManuel: "",
                           nombreActes: "01",
@@ -1421,7 +1445,7 @@ export default function CreationBEDepart({
               type="button"
               onClick={() => void telechargerBE()}
               disabled={
-                !objet ||
+                !mouvement ||
                 numeroBE === null ||
                 chargementNumeroBE ||
                 totalActes === 0 ||

@@ -81,7 +81,7 @@ function extraireErreur(payload: unknown) {
 }
 
 function badgeStatut(statut: string) {
-  if (statut === "Visé") {
+  if (statut === "Visé" || statut === "Mandaté" || statut === "Liquidé") {
     return "border-emerald-200 bg-emerald-50 text-emerald-800";
   }
 

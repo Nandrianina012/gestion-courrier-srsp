@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -20,7 +19,9 @@ type StatutFiltre =
   | "En attente"
   | "Visé"
   | "Rejeté"
-  | "Remis";
+  | "Remis"
+  | "Mandaté"
+  | "Liquidé";
 
 const STATUTS: StatutFiltre[] = [
   "tous",
@@ -28,6 +29,8 @@ const STATUTS: StatutFiltre[] = [
   "Visé",
   "Rejeté",
   "Remis",
+  "Mandaté",
+  "Liquidé",
 ];
 
 const ORDRE_SITUATIONS = [

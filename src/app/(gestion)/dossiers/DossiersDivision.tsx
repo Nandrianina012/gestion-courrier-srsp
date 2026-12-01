@@ -4,9 +4,11 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import type { Dossier } from "./page";
 import MenuActionsPortail from "./MenuActionsPortail";
+import { libelleActionDivision, statutsFiltresDivision } from "@/lib/workflow";
 
 type Props = {
   dossiers: Dossier[];
+  roleDivision: string;
   chargement: boolean;
   rechercheActive: boolean;
   filtrePeriode: ReactNode;
@@ -17,7 +19,14 @@ type Props = {
   onRemettreResponsable: (dossier: Dossier) => void;
 };
 
-type StatutFiltre = "tous" | "En attente" | "Visé" | "Rejeté" | "Remis";
+type StatutFiltre =
+  | "tous"
+  | "En attente"
+  | "Visé"
+  | "Mandaté"
+  | "Liquidé"
+  | "Rejeté"
+  | "Remis";
 
 function formaterDate(date: string | null) {
   if (!date) return "—";
@@ -64,6 +73,7 @@ export default function DossiersDivision({
   onViser,
   onRejeter,
   onRemettreResponsable,
+  roleDivision,
 }: Props) {
   const [menuOuvert, setMenuOuvert] = useState<number | null>(null);
   const [ancreMenu, setAncreMenu] = useState<HTMLButtonElement | null>(null);
@@ -88,6 +98,9 @@ export default function DossiersDivision({
         : "Aucun dossier à traiter pour le moment."
       : "Aucun dossier ne correspond au statut sélectionné.";
 
+  const libelleAction = libelleActionDivision(roleDivision);
+  const statutsFiltres = statutsFiltresDivision(roleDivision);
+
   return (
     <div className="mt-5">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
@@ -105,11 +118,15 @@ export default function DossiersDivision({
             onChange={(e) => setStatut(e.target.value as StatutFiltre)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#B38528] focus:ring-1 focus:ring-[#B38528] sm:min-w-[260px]"
           >
-            <option value="tous">Tous les dossiers</option>
-            <option value="En attente">En attente</option>
-            <option value="Visé">Visé(s)</option>
-            <option value="Rejeté">Rejeté(s)</option>
-            <option value="Remis">Remis</option>
+            {statutsFiltres.map((statutFiltre) => (
+              <option key={statutFiltre} value={statutFiltre}>
+                {statutFiltre === "tous"
+                  ? "Tous les dossiers"
+                  : statutFiltre === "En attente"
+                  ? "En attente"
+                  : `${statutFiltre}(s)`}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -130,7 +147,10 @@ export default function DossiersDivision({
             const enSouffrance = dossierEnSouffrance(dossier);
             const peutDecider = statutLigne === "En attente";
             const peutRemettreResponsable =
-              statutLigne === "Visé" || statutLigne === "Rejeté";
+              statutLigne === "Visé" ||
+              statutLigne === "Mandaté" ||
+              statutLigne === "Liquidé" ||
+              statutLigne === "Rejeté";
 
             return (
               <article
@@ -200,7 +220,7 @@ export default function DossiersDivision({
                     onClick={() => onViser(dossier)}
                     className="min-h-11 rounded-lg bg-[#8C6A1E] px-3 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    Viser
+                    {libelleAction}
                   </button>
                   <button
                     type="button"
@@ -278,7 +298,7 @@ export default function DossiersDivision({
                 const peutRenvoyer = statutLigne === "En attente";
                 const peutDecider = statutLigne === "En attente";
                 const peutRemettreResponsable =
-                  statutLigne === "Visé" || statutLigne === "Rejeté";
+                  statutLigne === "Visé" || statutLigne === "Mandaté" || statutLigne === "Liquidé" || statutLigne === "Rejeté";
 
                 return (
                   <tr
@@ -404,7 +424,7 @@ export default function DossiersDivision({
                                   : "cursor-not-allowed text-slate-400"
                               }`}
                             >
-                              Viser
+                              {libelleAction}
                             </button>
 
                             <button

@@ -125,12 +125,12 @@ class BE(Base):
 
     nomResponsable = Column(
         String(150),
-        nullable=False,
+        nullable=True,
     )
 
     telephoneResponsable = Column(
         String(30),
-        nullable=False,
+        nullable=True,
     )
 
     emailResponsable = Column(

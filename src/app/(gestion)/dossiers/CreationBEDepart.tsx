@@ -274,7 +274,7 @@ export default function CreationBEDepart({
 
     for (const dossier of dossiers) {
       if (
-        dossier.statutDossier !== "Visé" ||
+        !["Visé", "Mandaté", "Liquidé"].includes(dossier.statutDossier) ||
         dossier.mouvement.trim().toLocaleLowerCase() !== mouvementRecherche
       ) {
         continue;

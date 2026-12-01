@@ -40,13 +40,13 @@ class DossierCreationRequest(BaseModel):
     Le numeroBE est généré automatiquement par le backend.
     """
 
-    nomResponsable: str = Field(
-        min_length=1,
+    nomResponsable: str | None = Field(
+        default=None,
         max_length=150,
     )
 
-    telephoneResponsable: str = Field(
-        min_length=1,
+    telephoneResponsable: str | None = Field(
+        default=None,
         max_length=30,
     )
 

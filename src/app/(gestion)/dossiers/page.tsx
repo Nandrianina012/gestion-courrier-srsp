@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { mouvementsDossier } from "@/data/mouvementsDossier";
 import { API } from "@/lib/api";
+import { libelleActionDivision, statutDecisionDivision } from "@/lib/workflow";
 
 import DossiersSecDRBF from "./DossiersSecDRBF";
 import DossiersSecSRSP from "./DossiersSecSRSP";
@@ -548,16 +549,6 @@ function DossiersContenu() {
     setMouvementTouche(true);
     setImsTouches(agentsFormulaire.map((agent) => agent.cle));
 
-    if (!nomResponsable.trim()) {
-      setErreurFormulaire("Le nom complet du responsable est obligatoire.");
-      return;
-    }
-
-    if (!telephoneResponsable.trim()) {
-      setErreurFormulaire("Le téléphone du responsable est obligatoire.");
-      return;
-    }
-
     if (numeroBE === null) {
       setErreurFormulaire(
         "Le numéro du BE n'est pas encore disponible. Réessayez.",
@@ -673,14 +664,14 @@ function DossiersContenu() {
               .join(" ; ")
           : typeof detail === "string"
             ? detail
-            : (detail?.message ?? "Impossible d'enregistrer le BE.");
+            : (detail?.message ?? `Impossible de ${libelleActionDivision(role).toLocaleLowerCase()} le dossier.`);
 
         throw new Error(message);
       }
 
       setToast({
         type: "succes",
-        message: `BE n°${resultat.numeroBE} enregistré avec ${resultat.nombreDossiers} dossier(s) et envoyé à la SecSRSP.`,
+        message: resultat?.message ?? `Le dossier a été ${statutDecisionDivision(role).toLocaleLowerCase()} avec succès.`,
       });
 
       reinitialiserFormulaire();
@@ -849,7 +840,7 @@ function DossiersContenu() {
         throw new Error(
           typeof detail === "string"
             ? detail
-            : (detail?.message ?? "Impossible de viser le dossier."),
+            : (detail?.message ?? `Impossible de ${libelleActionDivision(role).toLocaleLowerCase()} le dossier.`),
         );
       }
 
@@ -859,7 +850,7 @@ function DossiersContenu() {
 
       setToast({
         type: "succes",
-        message: resultat?.message ?? "Le dossier a été visé avec succès.",
+        message: resultat?.message ?? `Le dossier a été ${statutDecisionDivision(role).toLocaleLowerCase()} avec succès.`,
       });
 
       await chargerDossiers(token);
@@ -1344,6 +1335,17 @@ function DossiersContenu() {
     "DIVISION_SECOURS",
   ].includes(role);
 
+  const libelleActionDivision = (roleActuel: string) => {
+    const libelles: Record<string, string> = {
+      DIVISION_SOLDE: "Mandater",
+      DIVISION_VISA: "Viser",
+      DIVISION_PENSIONS: "Liquider",
+      DIVISION_SECOURS: "Mandater",
+    };
+
+    return libelles[roleActuel] ?? "Viser";
+  };
+
   return (
     <section className="space-y-6">
       {toast && (
@@ -1511,6 +1513,9 @@ function DossiersContenu() {
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
                   Référence du BE
+                  {!referenceDossier.trim() && (
+                    <span className="ml-1 text-red-600" aria-label="obligatoire">*</span>
+                  )}
                 </label>
 
                 <input
@@ -1540,6 +1545,9 @@ function DossiersContenu() {
               <div className="relative">
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
                   Mouvement
+                  {!mouvement.trim() && (
+                    <span className="ml-1 text-red-600" aria-label="obligatoire">*</span>
+                  )}
                 </label>
 
                 <input
@@ -1639,6 +1647,9 @@ function DossiersContenu() {
                           <div>
                             <label className="mb-1.5 block text-sm font-medium text-slate-700">
                               IM
+                              {!agent.IM.trim() && (
+                                <span className="ml-1 text-red-600" aria-label="obligatoire">*</span>
+                              )}
                             </label>
 
                             <input
@@ -1703,6 +1714,9 @@ function DossiersContenu() {
                           <div>
                             <label className="mb-1.5 block text-sm font-medium text-slate-700">
                               Nom complet de l'agent
+                              {agent.agentNonTrouve && !agent.nomCompletAgent.trim() && (
+                                <span className="ml-1 text-red-600" aria-label="obligatoire">*</span>
+                              )}
                             </label>
 
                             <input
@@ -1766,11 +1780,10 @@ function DossiersContenu() {
 
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Nom complet du responsable
+                  Nom complet du responsable (facultatif)
                 </label>
                 <input
                   type="text"
-                  required
                   maxLength={150}
                   value={nomResponsable}
                   onChange={(e) => {
@@ -1784,11 +1797,10 @@ function DossiersContenu() {
 
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Téléphone du responsable
+                  Téléphone du responsable (facultatif)
                 </label>
                 <input
                   type="tel"
-                  required
                   maxLength={30}
                   value={telephoneResponsable}
                   onChange={(e) => {
@@ -1933,6 +1945,7 @@ function DossiersContenu() {
             onViser={demanderVisa}
             onRejeter={demanderRejet}
             onRemettreResponsable={demanderRemiseResponsable}
+            roleDivision={role}
           />
         )}
 
@@ -2117,11 +2130,11 @@ function DossiersContenu() {
             className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
           >
             <h2 className="text-lg font-semibold text-slate-900">
-              Viser le dossier ?
+              {libelleActionDivision(role)} le dossier ?
             </h2>
 
             <p className="mt-2 text-sm text-slate-600">
-              Vous êtes sur le point de viser le dossier{" "}
+              Vous êtes sur le point de {libelleActionDivision(role).toLocaleLowerCase()} le dossier{" "}
               <span className="font-semibold">
                 {dossierAViser.referenceDossier}
               </span>
@@ -2129,7 +2142,7 @@ function DossiersContenu() {
             </p>
 
             <p className="mt-3 text-sm text-slate-600">
-              Cette action enregistrera le dossier comme visé.
+              Cette action enregistrera le dossier comme {statutDecisionDivision(role).toLocaleLowerCase()}.
             </p>
 
             <div className="mt-6 flex justify-end gap-3">
@@ -2147,7 +2160,9 @@ function DossiersContenu() {
                 onClick={() => void confirmerVisa()}
                 className="rounded-lg bg-[#8C6A1E] px-4 py-2 text-sm font-medium text-white hover:bg-[#755817] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {decisionEnCours ? "Visa en cours..." : "Viser"}
+                {decisionEnCours
+                  ? `${libelleActionDivision(role)} en cours...`
+                  : libelleActionDivision(role)}
               </button>
             </div>
           </div>

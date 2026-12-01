@@ -56,6 +56,10 @@ logger = logging.getLogger(__name__)
 
 Base.metadata.create_all(bind=engine)
 
+with engine.begin() as connexion:
+    connexion.execute(text("ALTER TABLE bes ALTER COLUMN \"nomResponsable\" DROP NOT NULL"))
+    connexion.execute(text("ALTER TABLE bes ALTER COLUMN \"telephoneResponsable\" DROP NOT NULL"))
+
 app = FastAPI(
     title="Gestion Dossier SRSP",
     version="1.0.0",
@@ -83,6 +87,13 @@ ROLES_AUTORISES = (
     "DIVISION_SECOURS",
     "ADMIN",
 )
+
+ACTIONS_DIVISION = {
+    "DIVISION_SOLDE": ("Mandater", "Mandaté"),
+    "DIVISION_VISA": ("Viser", "Visé"),
+    "DIVISION_PENSIONS": ("Liquider", "Liquidé"),
+    "DIVISION_SECOURS": ("Mandater", "Mandaté"),
+}
 
 CLE_VERROU_NUMEROTATION_BE = 847261
 
@@ -656,7 +667,7 @@ def obtenir_dossiers(
 
     resultats = requete.all()
 
-    # Les divisions consultent les dossiers individuels.
+    # Les divisions consultent les dossiers individels.
     if utilisateur.role.startswith("DIVISION_"):
         return [
             formater_dossier_individuel(db, dossier)
@@ -1045,8 +1056,16 @@ def creer_dossier(
 
         numero_be = prochain_numero_be(db)
 
-        nom_responsable = donnees.nomResponsable.strip()
-        telephone_responsable = donnees.telephoneResponsable.strip()
+        nom_responsable = (
+            donnees.nomResponsable.strip()
+            if donnees.nomResponsable
+            else None
+        )
+        telephone_responsable = (
+            donnees.telephoneResponsable.strip()
+            if donnees.telephoneResponsable
+            else None
+        )
         email_responsable = (
             donnees.emailResponsable.strip()
             if donnees.emailResponsable
@@ -1054,20 +1073,6 @@ def creer_dossier(
         )
         reference = donnees.referenceDossier.strip()
         mouvement = donnees.mouvement.strip()
-
-        if not nom_responsable or not telephone_responsable:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=(
-                    "Le nom et le téléphone du responsable sont obligatoires."
-                ),
-            )
-
-        if not reference or not mouvement:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="La référence et le mouvement sont obligatoires.",
-            )
 
         if not donnees.agents:
             raise HTTPException(
@@ -1381,7 +1386,7 @@ def transferer_be(
                 ActionDossier(
                     idDossier=dossier.idDossier,
                     roleActeur=utilisateur.role,
-                    action="Transférer",
+                    action="Transfert",
                     resultat="Succès",
                     observation=(
                         observation
@@ -1702,7 +1707,9 @@ def viser_dossier(
         #    La localisation ne change pas :
         #    le dossier reste dans la division actuelle.
         # --------------------------------------------------------
-        dossier.statut = "Visé"
+        action_division, statut_division = ACTIONS_DIVISION[utilisateur.role]
+
+        dossier.statut = statut_division
 
         # --------------------------------------------------------
         # 5. Enregistrer l'action dans l'historique.
@@ -1711,10 +1718,10 @@ def viser_dossier(
             ActionDossier(
                 idDossier=dossier.idDossier,
                 roleActeur=utilisateur.role,
-                action="Viser",
+                action=action_division,
                 resultat="Succès",
                 observation=(
-                    "Le dossier a été visé par la division."
+                    f"Le dossier a été {action_division.lower()} par la division."
                 ),
             )
         )
@@ -1920,14 +1927,14 @@ def remettre_dossier_responsable(
         # 3. La remise est possible uniquement après
         #    validation ou rejet.
         # --------------------------------------------------------
-        if dossier.statut not in ("Visé", "Rejeté"):
+        if dossier.statut not in ("Visé", "Mandaté", "Liquidé", "Rejeté"):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail=(
                     f"Le dossier est actuellement "
                     f"« {dossier.statut} ». "
                     "Il ne peut être remis au responsable "
-                    "que lorsqu'il est visé ou rejeté."
+                    "que lorsqu'il a été visé, mandaté, liquidé ou rejeté."
                 ),
             )
 

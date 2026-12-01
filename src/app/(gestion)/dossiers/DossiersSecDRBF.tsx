@@ -19,7 +19,9 @@ type StatutFiltre =
   | "En attente"
   | "Visé"
   | "Rejeté"
-  | "Remis";
+  | "Remis"
+  | "Mandaté"
+  | "Liquidé";
 
 function formaterDate(date: string | null) {
   if (!date) return "—";
@@ -54,6 +56,8 @@ function resumeStatuts(dossiers: { statutDossier: string }[]) {
     "Visé",
     "Rejeté",
     "Remis",
+    "Mandaté",
+    "Liquidé",
   ];
 
   return ordre
@@ -169,6 +173,8 @@ export default function DossiersSecDRBF({
             <option value="Visé">Visé(s)</option>
             <option value="Rejeté">Rejeté(s)</option>
             <option value="Remis">Remis</option>
+            <option value="Mandaté">Mandaté</option>
+            <option value="Liquidé">Liquidé</option>
           </select>
         </div>
         </div>

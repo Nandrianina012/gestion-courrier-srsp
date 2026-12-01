@@ -20,7 +20,9 @@ type StatutFiltre =
   | "En attente"
   | "Visé"
   | "Rejeté"
-  | "Remis";
+  | "Remis"
+  | "Mandaté"
+  | "Liquidé";
 
 function formaterDate(date: string | null) {
   if (!date) return "—";
@@ -61,6 +63,8 @@ function resumeStatuts(
     "Visé",
     "Rejeté",
     "Remis",
+    "Mandaté",
+    "Liquidé",
   ];
 
   return ordre
@@ -199,6 +203,8 @@ export default function DossiersSecSRSP({
             <option value="Visé">Visé(s)</option>
             <option value="Rejeté">Rejeté(s)</option>
             <option value="Remis">Remis</option>
+            <option value="Mandaté">Mandaté(s)</option>
+            <option value="Liquidé">Liquidé(s)</option>
           </select>
         </div>
         </div>
